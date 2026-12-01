@@ -1,5 +1,7 @@
+[![arckhe-pollyskill — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-pollyskill/)
+
 <p align="right">
-  <a href="README.pt.md"><img src="https://img.shields.io/badge/ðŸ‡§ðŸ‡·_Leia_em_Português-009C3B?style=for-the-badge&logoColor=white" alt="Leia em Português"></a>
+  <a href="README.pt.md"><img src="https://img.shields.io/badge/🇧🇷_Leia_em_Português-009C3B?style=for-the-badge&logoColor=white" alt="Leia em Português"></a>
 </p>
 
 # polyskill
@@ -64,7 +66,7 @@ cp -r skill/dist/codex/polyskill ~/.agents/skills/polyskill
 
 Claude Code live-reloads, so `/polyskill` works immediately. In Codex, open the desktop app, go to Plugins, click refresh.
 
-> âš ï¸ Path A installs the polyskill **skill** but not the polyskill **CLI**. The skill will respond to natural-language requests, but if it needs to actually run `polyskill build` or `polyskill install` behind the scenes, the CLI also needs to be on PATH. See Path B Step 1.
+> ⚠️ Path A installs the polyskill **skill** but not the polyskill **CLI**. The skill will respond to natural-language requests, but if it needs to actually run `polyskill build` or `polyskill install` behind the scenes, the CLI also needs to be on PATH. See Path B Step 1.
 
 ### Path B. Source + CLI (for builders)
 
@@ -93,8 +95,8 @@ polyskill install
 Expected output.
 
 ```
-âœ“ Claude Code     â†’ ~/.claude/skills/polyskill
-âœ“ OpenAI Codex    â†’ ~/.agents/skills/polyskill
+✓ Claude Code     → ~/.claude/skills/polyskill
+✓ OpenAI Codex    → ~/.agents/skills/polyskill
 ```
 
 ---
@@ -208,16 +210,16 @@ This protects hand-tuned target files from getting silently overwritten.
 
 Built-in adapters (today):
 
-- âœ… Claude Code
-- âœ… OpenAI Codex
-- âœ… Portable (the canonical source format)
+- ✅ Claude Code
+- ✅ OpenAI Codex
+- ✅ Portable (the canonical source format)
 
 Planned, in priority order:
 
-- ðŸ”œ Gemini CLI
-- ðŸ”œ Cursor
-- ðŸ”œ GitHub Copilot
-- ðŸ”œ JetBrains AI Assistant
+- 🔜 Gemini CLI
+- 🔜 Cursor
+- 🔜 GitHub Copilot
+- 🔜 JetBrains AI Assistant
 
 Want a runtime added sooner? Open an issue with the target's skill-format documentation linked, or open a PR with a draft adapter. The bar is `parse` + `emit` + a few validation rules.
 
@@ -256,7 +258,3 @@ Built on the open Agent Skills standard at [agentskills.io](https://agentskills.
 ## License
 
 [MIT](LICENSE). Open source. Contributions welcome.
-
----
-
-Projeto  - ARCKHÉe
