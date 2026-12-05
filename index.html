@@ -1,133 +1,59 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>arckhe-pollyskill — ARCKHÉ AI</title>
-<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-pollyskill/capa/favicon.ico" type="image/x-icon">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
-.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
-.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
-.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
-.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
-.nav a:hover{border-color:#6C67BD;color:#6C67BD}
-.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
-.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
-.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
-.wrap p{margin:.8rem 0}
-.wrap strong{color:#AA85B1}
-.wrap a{color:#697B93}
-.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
-.wrap li{margin:.4rem 0}
-pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
-code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
-th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
-td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
-img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
-.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
-.rodape a{color:#697B93}
-</style>
-</head>
-<body>
-<div class="hero"><h1>arckhe-pollyskill</h1><p>&gt; Cross-runtime Agent Skills. Write your skill once in a portable format. Polyskill compiles it into Claude Code and OpenAI Codex variants, each optimized for the target runtime.</p></div>
-<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-pollyskill/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-pollyskill/guia/">Guia</a></div>
-<div class="wrap">
-<p><a href="capa/capa.png">![arckhe-pollyskill — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-pollyskill/)</p>
-<p><a href="README.pt.md"><img src="https://img.shields.io/badge/🇧🇷_Leia_em_Português-009C3B?style=for-the-badge&logoColor=white" alt="Leia em Português"></a></p>
-<p></p></p>
-<h1>polyskill</h1>
-<p><a href="https://img.shields.io/badge/License-MIT-coral.svg">![License: MIT</a>](https://opensource.org/licenses/MIT)</p>
-<p><a href="https://img.shields.io/badge/TypeScript-strict-blue.svg">![TypeScript</a>](https://www.typescriptlang.org/)</p>
-<p><a href="https://img.shields.io/badge/Agent_Skills-spec_compliant-success.svg">![Agent Skills Standard</a>](https://agentskills.io)</p>
-<p><a href="https://img.shields.io/badge/PRs-welcome-brightgreen.svg">![PRs Welcome</a>](#contributing)</p>
-<p>> <strong>Cross-runtime Agent Skills.</strong> Write your skill once in a portable format. Polyskill compiles it into Claude Code and OpenAI Codex variants, each optimized for the target runtime.</p>
-<p>!<a href="docs/images/hero-one-source-every-runtime.jpg">One source, every runtime</a></p>
-<p>After install, you invoke polyskill with <code>/polyskill <natural language></code> in Claude Code or <code>$polyskill <natural language></code> in Codex. The skill drives the CLI behind the scenes, so you never have to memorize commands.</p>
-<p>---</p>
-<h2>Table of contents</h2>
-<ul>
-<li><a href="#why-it-exists">Why it exists</a></li>
-<li><a href="#install-two-paths">Install (two paths)</a></li>
-<li><a href="#quick-start">Quick start</a></li>
-<li><a href="#how-it-works">How it works</a></li>
-<li><a href="#cli-reference">CLI reference</a></li>
-<li><a href="#worked-example">Worked example</a></li>
-<li><a href="#drift-policy">Drift policy</a></li>
-<li><a href="#roadmap">Roadmap</a></li>
-<li><a href="#contributing">Contributing</a></li>
-<li><a href="#community">Community</a></li>
-<li><a href="#license">License</a></li>
-</ul>
-<p>---</p>
-<h2>Why it exists</h2>
-<p>The Agent Skills standard (<a href="https://agentskills.io">agentskills.io</a>) is now implemented by 40+ tools. The portable core that Claude Code and OpenAI Codex genuinely agree on is exactly four things.</p>
-<p>1. The <code>SKILL.md</code> filename</p>
-<p>2. The <code>name</code> and <code>description</code> frontmatter fields</p>
-<p>3. The markdown body</p>
-<p>4. The <code>scripts/</code> / <code>references/</code> / <code>assets/</code> directory convention</p>
-<p>Everything else is runtime-specific. Claude Code has dynamic injection (the backtick-bang syntax that runs a shell command before reading the skill). Codex has a hidden description-length cap and a separate <code>agents/openai.yaml</code> sidecar for UI metadata and MCP server dependencies. Both honor different field-name conventions in the frontmatter.</p>
-<p>Polyskill is the seam. Write the portable core once. Get a runtime-optimized output for each target, two-way.</p>
-<p>---</p>
-<h2>Install (two paths)</h2>
-<h3>Path A. Drag and drop (no CLI required)</h3>
-<p>The repo ships pre-built <code>dist/</code> outputs for the polyskill meta-skill itself. Copy them straight into your skills directories.</p>
-<pre>
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>arckhe-pollyskill — ARCKHÉ AI</title> <link rel="icon" href="https://linnoff88-dev.github.io/arckhe-pollyskill/capa/favicon.ico" type="image/x-icon"> <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6c67bd,#697b93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.hero p{color:#aa85b1;margin:1rem auto;max-width:700px}.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}.nav a{color:#697b93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}.nav a:hover{border-color:#6c67bd;color:#6c67bd}.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}.wrap h2{color:#6c67bd;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}.wrap h3{color:#aa85b1;font-size:1.05rem;margin:1rem 0 .5rem}.wrap p{margin:.8rem 0}.wrap strong{color:#aa85b1}.wrap a{color:#697b93}.wrap ol,.wrap ul{margin:.8rem 0 .8rem 1.3rem}.wrap li{margin:.4rem 0}pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#aa85b1;font-size:.9em}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}th{background:#14141f;color:#6c67bd;text-align:left;padding:.6rem;border:1px solid #26263a}td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}.rodape a{color:#697b93}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="hero"><h1>arckhe-pollyskill</h1><p>&gt; Cross-runtime Agent Skills. Write your skill once in a portable format. Polyskill compiles it into Claude Code and OpenAI Codex variants, each optimized for the target runtime.</p></div> <div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-pollyskill/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-pollyskill/guia/">Guia</a></div> <div class="wrap"> <p><a href="capa/capa.png">![arckhe-pollyskill — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-pollyskill/)</p> <p><a href="README.pt.md"><img src="https://img.shields.io/badge/🇧🇷_Leia_em_Português-009C3B?style=for-the-badge&logoColor=white" alt="Leia em Português"></a></p> <p></p><p></p> <h1>polyskill</h1> <p><a href="https://img.shields.io/badge/License-MIT-coral.svg">![License: MIT</a>](https://opensource.org/licenses/MIT)</p> <p><a href="https://img.shields.io/badge/TypeScript-strict-blue.svg">![TypeScript</a>](https://www.typescriptlang.org/)</p> <p><a href="https://img.shields.io/badge/Agent_Skills-spec_compliant-success.svg">![Agent Skills Standard</a>](https://agentskills.io)</p> <p><a href="https://img.shields.io/badge/PRs-welcome-brightgreen.svg">![PRs Welcome</a>](#contributing)</p> <p>> <strong>Cross-runtime Agent Skills.</strong> Write your skill once in a portable format. Polyskill compiles it into Claude Code and OpenAI Codex variants, each optimized for the target runtime.</p> <p>!<a href="docs/images/hero-one-source-every-runtime.jpg">One source, every runtime</a></p> <p>After install, you invoke polyskill with <code>/polyskill <natural language></natural></code> in Claude Code or <code>$polyskill <natural language></natural></code> in Codex. The skill drives the CLI behind the scenes, so you never have to memorize commands.</p> <p>---</p> <h2>Table of contents</h2> <ul> <li><a href="#why-it-exists">Why it exists</a></li> <li><a href="#install-two-paths">Install (two paths)</a></li> <li><a href="#quick-start">Quick start</a></li> <li><a href="#how-it-works">How it works</a></li> <li><a href="#cli-reference">CLI reference</a></li> <li><a href="#worked-example">Worked example</a></li> <li><a href="#drift-policy">Drift policy</a></li> <li><a href="#roadmap">Roadmap</a></li> <li><a href="#contributing">Contributing</a></li> <li><a href="#community">Community</a></li> <li><a href="#license">License</a></li> </ul> <p>---</p> <h2>Why it exists</h2> <p>The Agent Skills standard (<a href="https://agentskills.io">agentskills.io</a>) is now implemented by 40+ tools. The portable core that Claude Code and OpenAI Codex genuinely agree on is exactly four things.</p> <p>1. The <code>SKILL.md</code> filename</p> <p>2. The <code>name</code> and <code>description</code> frontmatter fields</p> <p>3. The markdown body</p> <p>4. The <code>scripts/</code> / <code>references/</code> / <code>assets/</code> directory convention</p> <p>Everything else is runtime-specific. Claude Code has dynamic injection (the backtick-bang syntax that runs a shell command before reading the skill). Codex has a hidden description-length cap and a separate <code>agents/openai.yaml</code> sidecar for UI metadata and MCP server dependencies. Both honor different field-name conventions in the frontmatter.</p> <p>Polyskill is the seam. Write the portable core once. Get a runtime-optimized output for each target, two-way.</p> <p>---</p> <h2>Install (two paths)</h2> <h3>Path A. Drag and drop (no CLI required)</h3> <p>The repo ships pre-built <code>dist/</code> outputs for the polyskill meta-skill itself. Copy them straight into your skills directories.</p> <pre>
 # Claude Code
 cp -r skill/dist/claude/polyskill ~/.claude/skills/polyskill
 
 # OpenAI Codex
 cp -r skill/dist/codex/polyskill ~/.agents/skills/polyskill
-</pre>
-<p>Claude Code live-reloads, so <code>/polyskill</code> works immediately. In Codex, open the desktop app, go to Plugins, click refresh.</p>
-<p>> ⚠️ Path A installs the polyskill <strong>skill</strong> but not the polyskill <strong>CLI</strong>. The skill will respond to natural-language requests, but if it needs to actually run <code>polyskill build</code> or <code>polyskill install</code> behind the scenes, the CLI also needs to be on PATH. See Path B Step 1.</p>
-<h3>Path B. Source + CLI (for builders)</h3>
-<pre>
+</pre> <p>Claude Code live-reloads, so <code>/polyskill</code> works immediately. In Codex, open the desktop app, go to Plugins, click refresh.</p> <p>> ⚠️ Path A installs the polyskill <strong>skill</strong> but not the polyskill <strong>CLI</strong>. The skill will respond to natural-language requests, but if it needs to actually run <code>polyskill build</code> or <code>polyskill install</code> behind the scenes, the CLI also needs to be on PATH. See Path B Step 1.</p> <h3>Path B. Source + CLI (for builders)</h3> <pre>
 git clone https://github.com/earlyaidopters/polyskill
 cd polyskill
 npm install
 npm run build
 npm link
-</pre>
-<p>Verify the CLI is reachable.</p>
-<pre>
+</pre> <p>Verify the CLI is reachable.</p> <pre>
 polyskill --version
 polyskill detect    # confirms both Claude Code and Codex are seen
-</pre>
-<p>Install polyskill itself into both runtimes from the meta-skill workspace.</p>
-<pre>
+</pre> <p>Install polyskill itself into both runtimes from the meta-skill workspace.</p> <pre>
 cd skill
 polyskill install
-</pre>
-<p>Expected output.</p>
-<pre>
+</pre> <p>Expected output.</p> <pre>
 ✓ Claude Code     → ~/.claude/skills/polyskill
 ✓ OpenAI Codex    → ~/.agents/skills/polyskill
-</pre>
-<p>---</p>
-<h2>Quick start</h2>
-<p>After install, you invoke polyskill with natural language in either runtime.</p>
-<pre>
+</pre> <p>---</p> <h2>Quick start</h2> <p>After install, you invoke polyskill with natural language in either runtime.</p> <pre>
 /polyskill convert my y-compare skill to work in both runtimes
 $polyskill convert my y-compare skill to work in both runtimes
-</pre>
-<p>The polyskill skill picks up the request, runs the right CLI commands, and reports back. No flag memorization required.</p>
-<p>If you'd rather drive the CLI directly, see the <a href="#cli-reference">CLI reference</a> below.</p>
-<p>---</p>
-<h2>How it works</h2>
-<p>!<a href="docs/images/architecture-adapters.jpg">Polyskill architecture</a></p>
-<p>Polyskill has three pieces.</p>
-<p>1. <strong>The shared structure (Internal Representation).</strong> A neutral version of everything a skill needs to be, that's not tied to any specific tool.</p>
-<p>2. <strong>The adapters.</strong> One file per runtime. Each adapter knows how to read AND write that runtime's skill format. Plug one in, the tool is supported. Pull it out, it's gone.</p>
-<p>3. <strong>The CLI.</strong> What you actually run on the command line. Orchestrates the adapters.</p>
-<p>Adding a new tool is literally one file. You write the adapter, you register it, and the CLI / validator / builder / reconciler all pick it up automatically through the registry.</p>
-<p>See <code>src/adapters/codex.ts</code> for a worked example.</p>
-<p>---</p>
-<h2>CLI reference</h2>
-<pre>
+</pre> <p>The polyskill skill picks up the request, runs the right CLI commands, and reports back. No flag memorization required.</p> <p>If you'd rather drive the CLI directly, see the <a href="#cli-reference">CLI reference</a> below.</p> <p>---</p> <h2>How it works</h2> <p>!<a href="docs/images/architecture-adapters.jpg">Polyskill architecture</a></p> <p>Polyskill has three pieces.</p> <p>1. <strong>The shared structure (Internal Representation).</strong> A neutral version of everything a skill needs to be, that's not tied to any specific tool.</p> <p>2. <strong>The adapters.</strong> One file per runtime. Each adapter knows how to read AND write that runtime's skill format. Plug one in, the tool is supported. Pull it out, it's gone.</p> <p>3. <strong>The CLI.</strong> What you actually run on the command line. Orchestrates the adapters.</p> <p>Adding a new tool is literally one file. You write the adapter, you register it, and the CLI / validator / builder / reconciler all pick it up automatically through the registry.</p> <p>See <code>src/adapters/codex.ts</code> for a worked example.</p> <p>---</p> <h2>CLI reference</h2> <pre>
 polyskill init &lt;name&gt;                   # bootstrap a new portable skill workspace
 polyskill import &lt;path&gt; --from claude   # import an existing Claude Code skill
 polyskill import &lt;path&gt; --from codex    # import an existing Codex skill
@@ -138,32 +64,14 @@ polyskill status                        # which targets are in sync with the las
 polyskill validate                      # lint the definition against each target&#x27;s rules
 polyskill reconcile                     # explain how to resolve drifted target files
 polyskill adapters                      # list installed runtime adapters
-</pre>
-<h3>What each adapter does</h3>
-<table>
-<tr><th>Adapter</th><th>Reads and writes</th><th>Notable transforms</th></tr>
-<tr><th>**portable**</th><th>`definition.md` (YAML frontmatter + markdown body)</th><th>The canonical source. Round-trip target.</th></tr>
-<tr><th>**claude**</th><th>`SKILL.md` with `allowed-tools`, `disable-model-invocation`, etc.</th><th>Preserves dynamic injection (the backtick-bang syntax).</th></tr>
-<tr><th>**codex**</th><th>`SKILL.md` + `agents/openai.yaml` sidecar</th><th>Front-loads the description for the ~8K catalog cap. Rewrites dynamic injection as fallback prose. Maps MCP deps into the sidecar. Emits the `openai.yaml` manifest.</th></tr>
-</table>
-<p>---</p>
-<h2>Worked example</h2>
-<p><code>examples/hello-skill/</code> exercises every cross-runtime primitive (dynamic injection, MCP dependencies, bash patterns, front-loaded descriptions). The <code>dist/</code> folder is committed so you can see what polyskill produces from a source definition without running anything.</p>
-<h3>Authoring your own portable skill</h3>
-<pre>
+</pre> <h3>What each adapter does</h3> <table> <tr><th>Adapter</th><th>Reads and writes</th><th>Notable transforms</th></tr> <tr><th>**portable**</th><th>`definition.md` (YAML frontmatter + markdown body)</th><th>The canonical source. Round-trip target.</th></tr> <tr><th>**claude**</th><th>`SKILL.md` with `allowed-tools`, `disable-model-invocation`, etc.</th><th>Preserves dynamic injection (the backtick-bang syntax).</th></tr> <tr><th>**codex**</th><th>`SKILL.md` + `agents/openai.yaml` sidecar</th><th>Front-loads the description for the ~8K catalog cap. Rewrites dynamic injection as fallback prose. Maps MCP deps into the sidecar. Emits the `openai.yaml` manifest.</th></tr> </table> <p>---</p> <h2>Worked example</h2> <p><code>examples/hello-skill/</code> exercises every cross-runtime primitive (dynamic injection, MCP dependencies, bash patterns, front-loaded descriptions). The <code>dist/</code> folder is committed so you can see what polyskill produces from a source definition without running anything.</p> <h3>Authoring your own portable skill</h3> <pre>
 polyskill init my-skill
 cd my-skill
 # edit definition.md
 polyskill build
-</pre>
-<p>Result. <code>dist/claude/my-skill/SKILL.md</code> and <code>dist/codex/my-skill/SKILL.md</code> (plus <code>dist/codex/my-skill/agents/openai.yaml</code> if you declared branding or MCP deps).</p>
-<p>When you're ready to install everywhere.</p>
-<pre>
+</pre> <p>Result. <code>dist/claude/my-skill/SKILL.md</code> and <code>dist/codex/my-skill/SKILL.md</code> (plus <code>dist/codex/my-skill/agents/openai.yaml</code> if you declared branding or MCP deps).</p> <p>When you're ready to install everywhere.</p> <pre>
 polyskill install
-</pre>
-<h3>Round-trip example</h3>
-<p>!<a href="docs/images/roundtrip.jpg">Bidirectional</a></p>
-<pre>
+</pre> <h3>Round-trip example</h3> <p>!<a href="docs/images/roundtrip.jpg">Bidirectional</a></p> <pre>
 # Start from an existing Claude Code skill.
 polyskill import ~/.claude/skills/some-skill --from claude
 
@@ -173,49 +81,45 @@ polyskill build
 
 # Validate per-target rules.
 polyskill validate
-</pre>
-<p>Going the other direction (Codex to Claude Code) works the same way with <code>--from codex</code>. Supporting files (<code>scripts/</code>, <code>references/</code>, <code>assets/</code>) carry through both ways.</p>
-<p>---</p>
-<h2>Drift policy</h2>
-<p>By default, <code>polyskill build</code> hashes every output file. If a target file was hand-edited externally between builds, the build aborts and asks you to either rerun with <code>--force</code> or use <code>polyskill reconcile</code> to inspect the drift.</p>
-<p>This protects hand-tuned target files from getting silently overwritten.</p>
-<p>---</p>
-<h2>Roadmap</h2>
-<p>Built-in adapters (today):</p>
-<ul>
-<li>✅ Claude Code</li>
-<li>✅ OpenAI Codex</li>
-<li>✅ Portable (the canonical source format)</li>
-</ul>
-<p>Planned, in priority order:</p>
-<ul>
-<li>🔜 Gemini CLI</li>
-<li>🔜 Cursor</li>
-<li>🔜 GitHub Copilot</li>
-<li>🔜 JetBrains AI Assistant</li>
-</ul>
-<p>Want a runtime added sooner? Open an issue with the target's skill-format documentation linked, or open a PR with a draft adapter. The bar is <code>parse</code> + <code>emit</code> + a few validation rules.</p>
-<p>---</p>
-<h2>Contributing</h2>
-<p>Pull requests welcome. The fastest contribution path is a new adapter for a runtime that already supports the Agent Skills standard.</p>
-<p>1. Fork the repo.</p>
-<p>2. Drop a new file at <code>src/adapters/<name>.ts</code> implementing the <code>Adapter</code> interface (<code>parse</code>, <code>emit</code>, <code>validate</code>).</p>
-<p>3. Add one line to <code>src/adapters/index.ts</code>: <code>register(new YourAdapter());</code></p>
-<p>4. Add a worked example in <code>examples/<name>-example/</code> so reviewers can verify the round-trip.</p>
-<p>5. Open the PR. Tag it <code>new-adapter</code>.</p>
-<p>For bug reports, please include the skill workspace that reproduces the issue (or a redacted version), plus the output of <code>polyskill --version</code> and <code>polyskill detect</code>.</p>
-<p>---</p>
-<h2>Community</h2>
-<p>The patterns behind polyskill, regular updates as new runtimes get adapters, and a working group of builders shipping their own cross-runtime tools all live in the Early AI Dopters community.</p>
-<p>https://www.skool.com/earlyaidopters/about</p>
-<p>There's also a companion video walking through the architecture and a live demo. Drop a comment if you build something interesting on top of this.</p>
-<p>---</p>
-<h2>Acknowledgments</h2>
-<p>Built on the open Agent Skills standard at <a href="https://agentskills.io">agentskills.io</a>, originally developed by Anthropic and released as an open spec. Polyskill takes no position on which runtime is best, only that your skills shouldn't have to.</p>
-<p>---</p>
-<h2>License</h2>
-<p><a href="LICENSE">MIT</a>. Open source. Contributions welcome.</p>
-</div>
-<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-pollyskill">arckhe-pollyskill</a></div>
-</body>
-</html>
+</pre> <p>Going the other direction (Codex to Claude Code) works the same way with <code>--from codex</code>. Supporting files (<code>scripts/</code>, <code>references/</code>, <code>assets/</code>) carry through both ways.</p> <p>---</p> <h2>Drift policy</h2> <p>By default, <code>polyskill build</code> hashes every output file. If a target file was hand-edited externally between builds, the build aborts and asks you to either rerun with <code>--force</code> or use <code>polyskill reconcile</code> to inspect the drift.</p> <p>This protects hand-tuned target files from getting silently overwritten.</p> <p>---</p> <h2>Roadmap</h2> <p>Built-in adapters (today):</p> <ul> <li>✅ Claude Code</li> <li>✅ OpenAI Codex</li> <li>✅ Portable (the canonical source format)</li> </ul> <p>Planned, in priority order:</p> <ul> <li>🔜 Gemini CLI</li> <li>🔜 Cursor</li> <li>🔜 GitHub Copilot</li> <li>🔜 JetBrains AI Assistant</li> </ul> <p>Want a runtime added sooner? Open an issue with the target's skill-format documentation linked, or open a PR with a draft adapter. The bar is <code>parse</code> + <code>emit</code> + a few validation rules.</p> <p>---</p> <h2>Contributing</h2> <p>Pull requests welcome. The fastest contribution path is a new adapter for a runtime that already supports the Agent Skills standard.</p> <p>1. Fork the repo.</p> <p>2. Drop a new file at <code>src/adapters/<name>.ts</name></code> implementing the <code>Adapter</code> interface (<code>parse</code>, <code>emit</code>, <code>validate</code>).</p> <p>3. Add one line to <code>src/adapters/index.ts</code>: <code>register(new YourAdapter());</code></p> <p>4. Add a worked example in <code>examples/<name>-example/</name></code> so reviewers can verify the round-trip.</p> <p>5. Open the PR. Tag it <code>new-adapter</code>.</p> <p>For bug reports, please include the skill workspace that reproduces the issue (or a redacted version), plus the output of <code>polyskill --version</code> and <code>polyskill detect</code>.</p> <p>---</p> <h2>Community</h2> <p>The patterns behind polyskill, regular updates as new runtimes get adapters, and a working group of builders shipping their own cross-runtime tools all live in the Early AI Dopters community.</p> <p>https://www.skool.com/earlyaidopters/about</p> <p>There's also a companion video walking through the architecture and a live demo. Drop a comment if you build something interesting on top of this.</p> <p>---</p> <h2>Acknowledgments</h2> <p>Built on the open Agent Skills standard at <a href="https://agentskills.io">agentskills.io</a>, originally developed by Anthropic and released as an open spec. Polyskill takes no position on which runtime is best, only that your skills shouldn't have to.</p> <p>---</p> <h2>License</h2> <p><a href="LICENSE">MIT</a>. Open source. Contributions welcome.</p> </div> <div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-pollyskill">arckhe-pollyskill</a></div> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
