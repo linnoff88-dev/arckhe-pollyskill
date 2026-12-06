@@ -1,4 +1,4 @@
-[![arckhe-pollyskill — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-pollyskill/)
+[![arckhe-pollyskill — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-pollyskill/guia/)
 
 <p align="right">
   <a href="README.pt.md"><img src="https://img.shields.io/badge/🇧🇷_Leia_em_Português-009C3B?style=for-the-badge&logoColor=white" alt="Leia em Português"></a>
